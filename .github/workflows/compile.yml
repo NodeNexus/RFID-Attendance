@@ -1,0 +1,28 @@
+name: Compile
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          platforms: |
+            - name: arduino:avr
+              version: 1.8.8
+          libraries: |
+            - name: MFRC522
+              version: 1.4.12
+            - name: LiquidCrystal I2C
+              version: 1.1.2
+          sketch-paths: |
+            - .
