@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFID attendance by Vaishnav Balpande</title>
+<meta name="description" content="Tap a card to sign in, tap again to sign out. Your computer keeps the list.">
+<link rel="canonical" href="https://nodenexus.github.io/RFID-Attendance/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RFID attendance by Vaishnav Balpande">
+<meta property="og:description" content="Tap a card to sign in, tap again to sign out. Your computer keeps the list.">
+<meta property="og:url" content="https://nodenexus.github.io/RFID-Attendance/">
+<meta property="og:image" content="https://nodenexus.github.io/RFID-Attendance/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/RFID-Attendance">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>RFID attendance</h1><p class="lead">Tap a card to sign in, tap again to sign out. Your computer keeps the list.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/RFID-Attendance">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Tap the same card again after five seconds to sign out.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Signs people in and out by card and shows their name.</li><li>Counts how many are signed in.</li><li>Ignores the same card for five seconds, so one tap is one entry.</li><li>Prints every scan as a CSV row, which the included script saves with date and time.</li><li>Shows the number of an unknown card, ready to add.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>MFRC522 card reader and cards</li><li>16×2 LCD with I²C adapter</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="5">MFRC522</th><td class="pinname">SDA (SS)</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D10</td></tr><tr><td class="pinname">RST</td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D9</td></tr><tr><td class="pinname">MOSI</td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">D11</td></tr><tr><td class="pinname">MISO</td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">D12</td></tr><tr><td class="pinname">SCK</td><td class="wire" aria-hidden="true" style="--wire:#8a68ae"></td><td class="edge">D13</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="2">LCD</th><td class="pinname">SDA</td><td class="wire" aria-hidden="true" style="--wire:#7d828a"></td><td class="edge">A4</td></tr><tr><td class="pinname">SCL</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">A5</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>The reader takes 3.3 V, never 5 V. A level shifter on its signal wires is the safe way to connect it to an Uno. The display takes 5 V.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>MFRC522 1.4.12</li><li>LiquidCrystal I2C 1.1.2</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>RFID-Attendance.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>Tap a card, copy the number on the display into <code>PEOPLE</code> with a name, and upload again.</div></li><li><div>If the screen stays blank, change its address in the sketch from <code>0x27</code> to <code>0x3F</code>.</div></li></ol><div class="text"><p>To keep the list, close the Serial Monitor and run this on the computer the board is plugged into. Use your own port in place of <code>COM5</code>:</p>
+<pre tabindex="0"><code>pip install pyserial
+python tools/serial_to_csv.py COM5 attendance.csv</code></pre>
+<p>The columns are <code>time</code>, <code>uptime_s</code>, <code>uid</code>, <code>name</code> and <code>event</code> (<code>in</code>, <code>out</code> or <code>unknown</code>).</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>REPEAT_MS</code></td><td role="cell">5000</td><td role="cell">The same card is ignored for this long.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Who is signed in is forgotten when the board restarts. The saved list is not.</li><li>Card numbers can be copied, so this suits a club or a workshop better than payroll.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Room-Environment-Logger/"><span>Next project</span><b>Room logger</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/attendance.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
